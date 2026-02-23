@@ -1,0 +1,25 @@
+{
+  "name": "mpowa",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "gmail:auth": "node scripts/gmail-auth.js",
+    "test:forgot:gmail": "playwright test tests/forgot-password-gmail.spec.js --project=chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.2.3",
+    "dotenv": "^17.2.4",
+    "googleapis": "^157.0.0",
+    "typescript": "^5.9.3"
+  }
+}

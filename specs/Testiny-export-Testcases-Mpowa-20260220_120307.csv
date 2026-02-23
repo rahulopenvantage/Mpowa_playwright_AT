@@ -1,0 +1,73 @@
+parent_folder_name,testcase_id,title,owner,created_at,created_by,modified_at,modified_by,precondition,steps,expected_results,parent_folder_description,priority,testcase_type,automation,attachments
+Milestone 1 (validated) > Login and Session Management > Logout and Session Timeout,1619,Verify Explicit Logout UI and Redirection (AC 1),Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,"1. User is logged in and on the Dashboard. 2. Header menu is visible.
+","[1] Click on the User Profile icon in the header.
+
+[2] Select 'Logout' from the dropdown menu.
+
+[3] Observe the system response and URL redirection.
+
+[4] Verify the message displayed on the Login page.
+","[1] Session terminates immediately.
+
+[2] User is redirected to '/login' URL.
+
+[3] Message ""You have been logged out successfully"" is displayed (AC 1).
+
+[4] User cannot access protected pages via Back button.
+",,,,,
+Milestone 1 (validated) > Login and Session Management > Logout and Session Timeout,1620,"Verify Session Termination Processing and Branch Context Clearing (AC 2, AC 7)",Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,"1. User logged in with specific Branch Context selected (e.g., 'Branch A'). 2. Session ID is known (query DB).
+","[1] Perform explicit logout.
+
+[2] Open Browser Developer Tools -> Application -> Storage.
+
+[3] Verify LocalStorage/SessionStorage and Cookies for auth tokens and branch context.
+
+[4] Query DB: SELECT is_active, session_ended_at, selected_branch_id FROM sessions WHERE id = '{session_id}'.
+","[1] Client storage (tokens/cookies) is cleared (AC 2).
+
+[2] DB shows `` is_active `` = false.
+
+[3] DB shows `` session_ended_at `` is populated.
+
+[4] Branch context is cleared from the session/storage (AC 7).
+",,,,,
+Milestone 1 (validated) > Login and Session Management > Logout and Session Timeout,1621,Verify Inactivity Timeout Warning Modal appearance (AC 4),Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,"1. User is logged in. 2. System configured with default 15-minute timeout. 3. User remains idle for 13 minutes.
+","[1] Wait for 13 minutes of inactivity (or configure shorter timeout for test and wait for timeout - 2 mins).
+
+[2] Observe the UI.
+
+[3] Verify modal content and buttons.
+","[1] Modal warning appears exactly 2 minutes before expiration (AC 4).
+
+[2] Text displays: ""Your session will expire in 2 minutes due to inactivity. Would you like to continue?"".
+
+[3] Buttons 'Continue Working' and 'Logout Now' are visible.
+",,,,,
+Milestone 1 (validated) > Login and Session Management > Logout and Session Timeout,1796,Verify audit logging for session termination (AC6),Eddie van Rensburg,2026-01-09T09:17:36.049Z,Eddie van Rensburg,2026-01-09T09:18:14.451Z,Eddie van Rensburg,"User logged in, logging out.
+","[1] System records session end events in the audit log with timestamp, session ID, user identifier, logout method ('explicit' or 'timeout'), session duration calculated from start to end time, and last active timestamp for security analysis
+","[1]
+",,,,,
+Milestone 1 (validated) > Login and Session Management > Logout and Session Timeout,1622,"Verify 'Continue Working' resets inactivity timer (AC 3, AC 4)",Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,"1. Timeout Warning Modal is currently displayed (user idle > 13 mins).
+","[1] Click 'Continue Working' button on the modal.
+
+[2] Wait for another 10 minutes (total time > original 15 mins).
+
+[3] Verify session status.
+","[1] Modal closes.
+
+[2] Session remains active (timer reset to 0 upon click) (AC 4).
+
+[3] User is NOT logged out after the original 15-minute window passes.
+",,,,,
+Milestone 1 (validated) > Login and Session Management > Logout and Session Timeout,1624,"Verify Automatic Session Timeout after 15 minutes (AC 3, AC 5)",Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,2025-12-01T12:49:10.706Z,Eddie van Rensburg,"1. User is logged in. 2. User leaves workstation idle for full 15 minutes (plus buffer).
+","[1] Allow inactivity timer to exceed 15 minutes.
+
+[2] Attempt to click a button or navigate within the app.
+
+[3] Observe UI response.
+","[1] System intercepts the action.
+
+[2] Displays message: ""Your session has expired due to inactivity. Please login again to continue."" (AC 5).
+
+[3] Redirects to /login.
+",,,,,

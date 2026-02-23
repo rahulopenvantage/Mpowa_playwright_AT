@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__playwright-test__browser_navigate",
+      "mcp__playwright-test__generator_setup_page",
+      "mcp__playwright-test__browser_wait_for",
+      "mcp__playwright-test__browser_fill_form",
+      "mcp__playwright-test__browser_click",
+      "mcp__playwright-test__browser_snapshot",
+      "mcp__playwright-test__test_run",
+      "Bash(npx playwright test:*)"
+    ]
+  }
+}
